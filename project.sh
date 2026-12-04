@@ -187,11 +187,11 @@ project_skill() {
             ok "  Linked: $skill_name -> $dest_path ($engine_name)"
         else
             warn "  Symlink failed for $skill_name — falling back to copy."
-            cp -r "${source_dir%/}" "$dest_path"
+            cp -R "${source_dir%/}" "$dest_path"
             ok "  Copied (fallback): $skill_name -> $dest_path ($engine_name)"
         fi
     else
-        cp -r "${source_dir%/}" "$dest_path"
+        cp -R "${source_dir%/}" "$dest_path"
         ok "  Copied: $skill_name -> $dest_path ($engine_name)"
     fi
 }
